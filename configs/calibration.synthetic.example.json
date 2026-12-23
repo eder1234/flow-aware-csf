@@ -1,0 +1,12 @@
+{
+  "phase": {
+    "value_source": "stored",
+    "scale": 0.0002442002442002442,
+    "offset": 0.0
+  },
+  "magnitude": {
+    "value_source": "stored",
+    "scale": 0.0004885197850512946,
+    "offset": 0.0
+  }
+}

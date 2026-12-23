@@ -1,0 +1,50 @@
+{
+  "architecture": "cyclic",
+  "objective": "amplitude",
+  "input_mode": "full",
+  "in_channels": 64,
+  "out_channels": 1,
+  "base_channels": 32,
+  "native_frames": 32,
+  "crop_size": [
+    80,
+    80
+  ],
+  "inference_threshold": 0.5,
+  "network_input": "native features before crop; joint crop sampleSD normalization; epsilon1e-8",
+  "loss": {
+    "q_scale_mL_s": 1.3079538311205035,
+    "regional_scales_mL_s": {
+      "1": 1.3079538311205035,
+      "2": 0.37306714385945394,
+      "4": 0.16411722617624938
+    },
+    "normalized_correlation_weight": 0.03,
+    "amplitude_or_local_global_weight": 0.1,
+    "warmup_epochs": 10,
+    "normalized_extra_zMSE_weight": 0.0,
+    "BCE_weight": 0.0,
+    "local_global_grid_weights": {
+      "1": 0.5,
+      "2": 0.25,
+      "4": 0.25
+    },
+    "local_global_penalty": "Huber(delta1)",
+    "threshold_flow_temperature": {
+      "initial": 1.0,
+      "final": 0.25,
+      "start_epoch": 10,
+      "end_epoch": 30
+    },
+    "scales_scope": "fixed pooled training-reference RMS; not participant-specific normalization or scanner calibration"
+  },
+  "training_recipe": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "epochs": 60,
+    "selection": "minimum clean validation pure Dice loss"
+  },
+  "inference_precision": "ordinary sigmoid; float32; no AMP/TF32",
+  "localization": "documented geometric center or explicit caller native coordinates; no automatic anatomical localizer"
+}

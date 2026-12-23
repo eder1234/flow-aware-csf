@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flow-aware-csf"
+version = "0.1.0"
+description = "Research flow-aware cervical PC-MRI segmentation with explicit DICOM preparation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "torch>=2.2", "pydicom>=3.0"]
+
+[project.scripts]
+flow-aware-csf = "flowaware_csf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["flowaware_csf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+

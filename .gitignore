@@ -1,0 +1,11 @@
+.release_assets/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+local_data/
+local_outputs/
+
