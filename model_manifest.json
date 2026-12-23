@@ -188,8 +188,8 @@
       "input_mode": "full",
       "repetition": "C",
       "weights": "weights/conventional_normalized_repC.pt",
-      "sha256": "73d0277df93f3e01063ab8fbdb5be8b07f4a802cd1fea5a69075ff5b34bcc3b0",
-      "bytes": 31184200,
+      "sha256": "b82ea46f3a0cb5d7e0c1747a67143bf99ce62a2e5c4c02dba373b03ed6ec8eed",
+      "bytes": 31181126,
       "download_url": "https://raw.githubusercontent.com/eder1234/flow-aware-csf/main/weights/conventional_normalized_repC.pt",
       "configuration": "configs/conventional_normalized.json"
     },
