@@ -112,8 +112,6 @@ flow-aware-csf evaluate --manifest local_data/dataset.json \
 
 The reusable training recipe supports all objectives, the documented architecture/input contracts, Adam, configurable epochs/batches/rate and optional paired cyclic/spatial augmentation. Compressed features are constructed before spatial augmentation; cyclic rolling affects the common physical field while leaving the invariant feature image unchanged. Clean-training reference RMS scales are fitted only from the caller's training partition. Checkpoints use minimum clean validation Dice loss; the test partition is not used for selection. The supplementary compressed weights use Dice or normalized-correlation supervision; other compressed-objective combinations are not published study results.
 
-Inference feature transforms and architecture/state contracts are exact. The configurable training utility is a generic recipe, **not a promise to bit-reproduce the study's augmentation draws, mixed-precision optimization or unavailable cohort membership**. It does not claim bitwise equivalence across devices, environments or new training runs.
-
 ## Statistical methods on your own measurements
 
 The array-only [statistics module](flowaware_csf/statistics.py) provides `holm_adjust`, `paired_error_summary`, `cliffs_delta`, `paired_delta_bootstrap` and `agreement_statistics`:
