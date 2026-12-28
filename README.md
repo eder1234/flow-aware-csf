@@ -133,9 +133,7 @@ Repeated-fit errors are averaged within participant before paired inference; the
 ## Comparison definitions
 
 [configs/comparison_families.json](configs/comparison_families.json) specifies
-the model pairs, endpoints and Holm families used for paired comparisons.
-It contains methodological configuration only. Study measurements and
-statistical result tables are reported in the article and Additional file.
+the model pairs, endpoints and Holm families used for paired comparisons. This repository contains methodological configuration only.
 
 ## Reuse and feedback
 
