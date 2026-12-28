@@ -1,6 +1,6 @@
 # Flow-aware cervical CSF segmentation
 
-Research implementation of **Flow-Consistency Regularization for Cervical PC-MRI Cerebrospinal Fluid Segmentation**. The principal model is a conventional 2-D U-Net with spatial and local–global flow supervision. Spatial-only, normalized-correlation, global-amplitude and threshold-aware objectives are included. A cyclic temporal stem is a separate architectural comparison.
+Research implementation of **Flow-Consistency Regularization for Cervical PC-MRI Cerebrospinal Fluid Segmentation**. The principal model is a conventional 2-D U-Net with spatial and local–global flow supervision. Spatial-only, normalized-correlation, global-amplitude and threshold-aware objectives are included.
 
 This repository contains code, model tensor states, generic configurations and synthetic tests. **No participant images, masks, clinical records, individual predictions, study membership or participant-derived example figures are distributed.** Users supply their own local data.
 
