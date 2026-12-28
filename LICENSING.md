@@ -1,5 +1,9 @@
-# Licensing status
+# Licensing
 
-No software or model-weight license grant is asserted here. The original source ownership and intended license must be confirmed by the authors before a LICENSE file or redistribution terms are added. This notice is not an open-source license.
+| Material | License |
+|---|---|
+| Software and documentation | [MIT](LICENSE) |
+| Published model weights | [CC BY 4.0](LICENSE-WEIGHTS.md) |
 
-Dependencies retain their own licenses. Participant data are not included and no data-sharing permission is implied. Model-weight licensing should be stated separately if it differs from the code license.
+Dependencies retain their own licenses. The model manifest identifies the
+released weight files and their checksums. Participant data are not included.

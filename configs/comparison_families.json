@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "purpose": "Paired-comparison methodological configuration",
+  "adjustment": "Holm",
+  "families": [
+    {
+      "name": "conventional_SV",
+      "size": 3,
+      "comparisons": [
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_normalized",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_amplitude",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "conventional_normalized",
+          "candidate_model": "conventional_amplitude",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        }
+      ]
+    },
+    {
+      "name": "joint_SV_and_waveform_RMSE",
+      "size": 18,
+      "comparisons": [
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_amplitude",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_amplitude",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_local_global",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_local_global",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_threshold",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "conventional_threshold",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "cyclic_dice",
+          "candidate_model": "cyclic_amplitude",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "cyclic_dice",
+          "candidate_model": "cyclic_amplitude",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "cyclic_dice",
+          "candidate_model": "cyclic_local_global",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "cyclic_dice",
+          "candidate_model": "cyclic_local_global",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "cyclic_dice",
+          "candidate_model": "cyclic_threshold",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "cyclic_dice",
+          "candidate_model": "cyclic_threshold",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "cyclic_dice",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "conventional_dice",
+          "candidate_model": "cyclic_dice",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "conventional_amplitude",
+          "candidate_model": "conventional_threshold",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "conventional_amplitude",
+          "candidate_model": "conventional_threshold",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        },
+        {
+          "reference_model": "cyclic_amplitude",
+          "candidate_model": "cyclic_threshold",
+          "endpoint": "stroke_volume_absolute_error_mL"
+        },
+        {
+          "reference_model": "cyclic_amplitude",
+          "candidate_model": "cyclic_threshold",
+          "endpoint": "raw_waveform_rmse_mL_s"
+        }
+      ]
+    }
+  ]
+}

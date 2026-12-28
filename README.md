@@ -2,7 +2,7 @@
 
 Research implementation of **Flow-Consistency Regularization for Cervical PC-MRI Cerebrospinal Fluid Segmentation**. The principal model is a conventional 2-D U-Net with spatial and local–global flow supervision. Spatial-only, normalized-correlation, global-amplitude and threshold-aware objectives are included. A cyclic temporal stem is a separate architectural comparison.
 
-This repository contains code, model tensor states, generic configurations and synthetic tests. **No participant images, masks, clinical records, individual predictions, study membership or participant-derived example figures are distributed.** Users must supply data they are authorized to process.
+This repository contains code, model tensor states, generic configurations and synthetic tests. **No participant images, masks, clinical records, individual predictions, study membership or participant-derived example figures are distributed.** Users supply their own local data.
 
 ## Install and check
 
@@ -12,7 +12,7 @@ flow-aware-csf --help
 python -m pytest
 ```
 
-From a source checkout, `python -m flowaware_csf` exposes the same commands without installation, provided the dependencies are already available. Dependency and licensing notes are in [LICENSING.md](LICENSING.md). The authors must confirm the licensing terms before adding a license grant.
+From a source checkout, `python -m flowaware_csf` exposes the same commands without installation, provided the dependencies are already available. The code is shared under the [MIT license](LICENSE); model weights use [CC BY 4.0](LICENSE-WEIGHTS.md). Dependency and licensing details are in [LICENSING.md](LICENSING.md).
 
 ## Predict from prepared arrays
 
@@ -63,7 +63,7 @@ flow-aware-csf prepare-dicom local_data/dicom \
   --timing trigger_time --output local_outputs/prepared.npz
 ```
 
-The period above is illustrative, not a default physiological value. The local inventory omits patient names, IDs and dates, but series UIDs remain local identifiers and should not be shared publicly. Select the actual magnitude and phase series; the tool does not guess from filenames.
+Use the cycle duration for your acquisition; `0.8` is an example. Series UIDs identify the local DICOM series used for selection. Use placeholders when sharing commands or diagnostic output publicly. The example UIDs above are placeholders. The local inventory omits patient names, IDs and dates.
 
 Supported objects are scalar MONOCHROME2 classic MR images and enhanced MR frames with standard geometry/timing functional groups. Both series must have the same study/frame of reference, matrix, slice position, orientation and pixel spacing. Multi-slice or displaced series are rejected. Standard component labels must agree with the requested roles; absent labels require explicit `--allow-unlabeled-components` confirmation.
 
@@ -85,7 +85,7 @@ flow-aware-csf measure --prepared local_outputs/prepared.npz \
 
 Supply a nonempty native-coordinate binary static-tissue mask, disjoint from the measured CSF mask. No expert-derived background selection is built in. The **signed** velocity scale multiplies `(2*phase01-1)`; do not add another implicit sign change. Pixel spacing and period come from the prepared input or explicit flags. The same full-field background correction and calibration must be used for every compared mask.
 
-The output includes area, signed raw flow, native peak-to-peak amplitude and total oscillatory SV `integral(abs(Q),0,T)`. The first sample closes the periodic cubic spline at `T`, using ten integration intervals per native sample. Half-oscillatory and signed-net volumes have separate names. No waveform amplitude normalization, sign reversal or lag optimization is applied. These computations do not independently validate scanner gain, direction or timing.
+The output includes area, signed raw flow, native peak-to-peak amplitude and SV `integral(abs(Q),0,T)`. The first sample closes the periodic cubic spline at `T`, using ten integration intervals per native sample. The waveform retains its signed physical units and acquisition order.
 
 ## Train or evaluate your own data
 
@@ -132,9 +132,36 @@ Repeated-fit errors are averaged within participant before paired inference; the
 
 `paired_delta_bootstrap(reference_values, predicted_fit_matrix, groups)` compares mean fit-specific Cliff effects with the reference effect, rather than computing an effect after averaging measurements. `agreement_statistics(reference_values, predicted_values_or_fit_matrix)` instead averages **signed measurements** over fits before bias/limits of agreement. Mean-fit limits are not limits for a single deployed model. These functions load no participant records or study configurations.
 
-## Scope
+## Comparison definitions
 
-The weights come from an internal, expert-reference-assisted comparative study, not blind localization or external clinical validation. Numerical agreement does not establish diagnostic/prognostic utility, physiological correctness, expert replacement or end-to-end workflow savings. Cyclic-origin invariance is an architectural property up to floating arithmetic, not arbitrary-shuffle invariance or evidence of better physiology. Human review, appropriate acquisition/calibration and independent validation remain necessary for any new application.
+[configs/comparison_families.json](configs/comparison_families.json) specifies
+the model pairs, endpoints and Holm families used for paired comparisons.
+It contains methodological configuration only. Study measurements and
+statistical result tables are reported in the article and Additional file.
 
-No upload, telemetry or network access occurs during preparation, prediction, measurement, training or evaluation. Keep user DICOMs, NPZs, masks and outputs outside the public code tree.
+## Reuse and feedback
+
+We encourage evaluation and adaptation of this workflow across CSF regions,
+MRI platforms, acquisition protocols and cohorts. Contributions and feedback
+on phase conventions, temporal sampling and segmentation performance are
+welcome through [GitHub issues](https://github.com/eder1234/flow-aware-csf/issues).
+Review calibration, ROI coverage and predicted contours when applying the
+workflow to a new acquisition.
+
+Processing runs locally. No upload, telemetry or network access occurs during
+preparation, prediction, measurement, training or evaluation. Keep local
+DICOMs, NPZs, masks and processing outputs outside the public code tree.
+
+## Citation
+
+```bibtex
+@misc{rodriguez_flowaware_csf,
+  author = {Rodr{\'i}guez Mart{\'i}nez, Eder Alejandro
+            and Liu, Pan
+            and Baledent, Olivier},
+  title  = {Flow-Consistency Regularization for Cervical
+            {PC-MRI} Cerebrospinal Fluid Segmentation},
+  url    = {https://github.com/eder1234/flow-aware-csf}
+}
+```
 
