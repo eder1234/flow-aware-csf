@@ -2,7 +2,7 @@
 
 Research implementation of **Flow-Consistency Regularization for Cervical PC-MRI Cerebrospinal Fluid Segmentation**. The principal model is a conventional 2-D U-Net with spatial and local–global flow supervision. Spatial-only, normalized-correlation, global-amplitude and threshold-aware objectives are included.
 
-This repository contains code, model tensor states, generic configurations and synthetic tests. **No participant images, masks, clinical records, individual predictions, study membership or participant-derived example figures are distributed.** Users supply their own local data.
+This repository contains code, model tensor states, generic configurations and synthetic tests. No participant images, masks, clinical records, individual predictions, study membership or participant-derived example figures are distributed. Users supply their own local data.
 
 ## Install and check
 
@@ -128,7 +128,7 @@ adjusted_p = holm_adjust(all_predeclared_raw_p_values)
 
 Repeated-fit errors are averaged within participant before paired inference; they do not increase the participant sample size. Bootstrap groups, when supplied, preserve the observed diagnostic mixture. Supply the complete planned p-value family for Holm correction. Mean-reduction intervals are pointwise and conditional on the fitted models; signed-rank p-values do not specifically test an arithmetic mean difference.
 
-`paired_delta_bootstrap(reference_values, predicted_fit_matrix, groups)` compares mean fit-specific Cliff effects with the reference effect, rather than computing an effect after averaging measurements. `agreement_statistics(reference_values, predicted_values_or_fit_matrix)` instead averages **signed measurements** over fits before bias/limits of agreement. Mean-fit limits are not limits for a single deployed model. These functions load no participant records or study configurations.
+`paired_delta_bootstrap(reference_values, predicted_fit_matrix, groups)` compares mean fit-specific Cliff effects with the reference effect, rather than computing an effect after averaging measurements. `agreement_statistics(reference_values, predicted_values_or_fit_matrix)` instead averages signed measurements over fits before bias/limits of agreement. Mean-fit limits are not limits for a single deployed model. These functions load no participant records or study configurations.
 
 ## Comparison definitions
 
