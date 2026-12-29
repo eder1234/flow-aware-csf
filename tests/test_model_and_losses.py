@@ -59,8 +59,8 @@ def test_crop_and_native_coordinate_coverage():
     with pytest.raises(ValueError):crop_origin((96, 96), (30, 30))
 
 
-@pytest.mark.parametrize("architecture,count", [("conventional", 7780609), ("cyclic", 7782913)])
-def test_public_forward_and_tensor_state_roundtrip(tmp_path, architecture, count):
+def test_public_forward_and_tensor_state_roundtrip(tmp_path):
+    architecture, count = "conventional", 7780609
     torch.manual_seed(2); model = SegmentationModel(architecture).eval()
     assert sum(p.numel() for p in model.parameters()) == count
     x = torch.randn(1, 64, 80, 80)
@@ -70,18 +70,6 @@ def test_public_forward_and_tensor_state_roundtrip(tmp_path, architecture, count
     with torch.inference_mode():actual = loaded(x)
     assert expected.shape == (1, 1, 80, 80) and torch.equal(expected, actual)
     with pytest.raises(ValueError, match="checksum"):load_model(path, architecture, expected_sha256="0"*64)
-
-
-def test_cyclic_stem_all_integer_shifts_and_order_dependence():
-    torch.manual_seed(1); model = SegmentationModel("cyclic").eval(); x = torch.randn(1, 64, 8, 8)
-    with torch.inference_mode():
-        expected = model.stem(x)
-        for shift in range(32):
-            shifted = torch.cat((x[:, :32].roll(shift, 1), x[:, 32:].roll(shift, 1)), 1)
-            assert torch.allclose(model.stem(shifted), expected, atol=2e-6, rtol=2e-6)
-        permutation = torch.tensor([*range(0, 32, 2), *range(1, 32, 2)])
-        shuffled = torch.cat((x[:, :32][:, permutation], x[:, 32:][:, permutation]), 1)
-        assert not torch.allclose(model.stem(shuffled), expected, atol=1e-6, rtol=1e-6)
 
 
 @pytest.mark.parametrize("objective", ["dice", "normalized", "amplitude", "local_global", "threshold"])

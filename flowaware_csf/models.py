@@ -9,48 +9,24 @@ from .backbone import UNet2D
 from .features import INPUT_MODES, channels
 
 
-class CyclicTemporalStem(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.temporal1 = nn.Conv3d(2, 16, (5, 1, 1), bias=True)
-        self.relu1 = nn.ReLU(inplace=False)
-        self.temporal2 = nn.Conv3d(16, 16, (3, 1, 1), bias=True)
-        self.relu2 = nn.ReLU(inplace=False)
-        self.projection = nn.Conv2d(20, 64, 1, bias=True)
-
-    @staticmethod
-    def pad(x, n):
-        return torch.cat((x[:, :, -n:], x, x[:, :, :n]), dim=2)
-
-    def summarize(self, x):
-        volume = x.reshape(x.shape[0], 2, 32, *x.shape[2:])
-        learned = self.relu1(self.temporal1(self.pad(volume, 2)))
-        learned = self.relu2(self.temporal2(self.pad(learned, 1))).mean(dim=2)
-        return torch.cat((learned, volume.mean(dim=2), volume.std(dim=2, correction=0)), dim=1)
-
-    def forward(self, x):
-        return self.projection(self.summarize(x))
-
-
 class SegmentationModel(nn.Module):
     def __init__(self, architecture="conventional", input_mode="full", in_channels=None):
         super().__init__()
-        if architecture not in ("conventional", "cyclic"):
-            raise ValueError("architecture must be conventional or cyclic")
-        if input_mode not in INPUT_MODES or (architecture == "cyclic" and input_mode != "full"):
-            raise ValueError("unsupported architecture/input mode; cyclic weights require Full")
+        if architecture != "conventional":
+            raise ValueError("architecture must be conventional")
+        if input_mode not in INPUT_MODES:
+            raise ValueError("unsupported input mode")
         expected_channels = 64 if input_mode == "full" else channels(input_mode)
         if in_channels is not None and in_channels != expected_channels:
             raise ValueError("in_channels must agree with the explicit input-mode contract")
         self.architecture = architecture
         self.input_mode, self.in_channels = input_mode, expected_channels
         self.backbone = UNet2D(in_channels=expected_channels, out_channels=1, base_channels=32)
-        self.stem = nn.Identity() if architecture == "conventional" else CyclicTemporalStem()
 
     def forward(self, x):
         if x.ndim != 4 or x.shape[1] != self.in_channels or min(x.shape[2:]) < 16:
             raise ValueError("input channel count must match the model; released models use H=W=80")
-        return self.backbone(self.stem(x))
+        return self.backbone(x)
 
 
 def sha256(path):

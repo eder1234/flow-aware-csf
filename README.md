@@ -14,6 +14,26 @@ python -m pytest
 
 From a source checkout, `python -m flowaware_csf` exposes the same commands without installation, provided the dependencies are already available. The code is shared under the [MIT license](LICENSE); model weights use [CC BY 4.0](LICENSE-WEIGHTS.md). Dependency and licensing details are in [LICENSING.md](LICENSING.md).
 
+## Reported study and model scope
+
+The reported analysis uses 28 training, seven validation and eight test participants from each cohort. The released weights correspond to this allocation. The conventional 2-D U-Net is shared across objectives. Expert masks provide an operator-informed reference rather than independent ground truth. Evaluation and clinical claims are limited to the cervical C2–C3 acquisition represented in the article.
+
+### Workflow
+
+```mermaid
+flowchart LR
+    A[Paired phase and magnitude images] --> B[32 paired frames and reviewed C2–C3 crop]
+    B --> C[Conventional 2-D U-Net]
+    C --> D[Probability mask]
+    D --> E[Binary mask for expert review]
+    D -. Training .-> F[Local–global flow loss]
+    G[Calibrated background-corrected velocity field] -. Training .-> F
+    H[Expert reference mask] -. Training .-> F
+```
+
+The flow field and expert mask supervise training; prediction uses the phase
+and magnitude images. This diagram contains no participant-derived imagery.
+
 ## Predict from prepared arrays
 
 A prepared NPZ contains:
@@ -27,7 +47,7 @@ A prepared NPZ contains:
 
 No object arrays or pickle loading are used. For Full input, cast both modalities to FP32 before concatenation, with phase frames first and magnitude frames second; crop one native 80×80 region while preserving its native array strides; standardize the complete 64-channel crop by one mean and sample SD (`correction=1`, epsilon `1e-8`). Magnitude is not automatically min–max normalized. The code performs this operation; do not normalize the inputs a second time.
 
-Download a selected tensor-only weight file from `weights/` in this repository. [model_manifest.json](model_manifest.json) identifies **37 fits**: nine Full-input variants with three fixed training repetitions, plus five compressed representations with Dice or normalized-correlation supervision and one fixed repetition each. Repetition A is a fixed label, not a best-model recommendation. Every entry states its architecture, objective, input mode and checksum.
+Download a selected tensor-only weight file from `weights/` in this repository. [model_manifest.json](model_manifest.json) identifies **25 fits**: five Full-input objectives with three fixed training repetitions, plus five compressed representations with Dice or normalized-correlation supervision and one fixed repetition each. Repetition A is a fixed label, not a best-model recommendation. Every entry states its architecture, objective, input mode and checksum.
 
 ```bash
 flow-aware-csf predict --prepared local_data/input.npz \
@@ -49,7 +69,7 @@ Prediction writes native-coordinate probability, binary mask, ROI probability an
 
 ### Compressed-input comparators
 
-The generic conventional U-Net also accepts `pca`, `std`, `tvt`, `dft_power` and `dft_k123`. Select a manifest entry such as `conventional_std_normalized`, or pass `--input-mode std` with a custom compatible weight file. The manifest determines the mode unless an explicit custom-weight flag is used. Cyclic-stem weights support Full input only.
+The generic conventional U-Net also accepts `pca`, `std`, `tvt`, `dft_power` and `dft_k123`. Select a manifest entry such as `conventional_std_normalized`, or pass `--input-mode std` with a custom compatible weight file. The manifest determines the mode unless an explicit custom-weight flag is used.
 
 Features are calculated on the **full native 32-frame images before cropping**. PCA uses the first spatial score of the phase–magnitude stack after FP32 channel-wise spatial centering, a float64 Gram eigensolve, a largest-absolute-score-positive sign and population-SD score normalization; an ambiguous leading eigenspace is rejected. STD is phase population temporal SD. TVT sums absolute phase differences including last-to-first. DFT-Power sums squared unnormalized real-FFT magnitudes in bins 1–16; DFT(1–3) retains unnormalized magnitudes in bins 1–3 separately. There is no frequency doubling. A joint sample-SD normalization follows the 80×80 crop. These are one-channel models except three-channel DFT(1–3).
 
@@ -112,6 +132,10 @@ flow-aware-csf evaluate --manifest local_data/dataset.json \
 
 The reusable training recipe supports all objectives, the documented architecture/input contracts, Adam, configurable epochs/batches/rate and optional paired cyclic/spatial augmentation. Compressed features are constructed before spatial augmentation; cyclic rolling affects the common physical field while leaving the invariant feature image unchanged. Clean-training reference RMS scales are fitted only from the caller's training partition. Checkpoints use minimum clean validation Dice loss; the test partition is not used for selection. The supplementary compressed weights use Dice or normalized-correlation supervision; other compressed-objective combinations are not published study results.
 
+### Constant-waveform conventions
+
+For the normalized-correlation training objective, waveforms are divided by the fixed training-reference RMS scale before centering. Population variance at or below `1e-12` in these scaled units is treated as effectively constant: correlation is set to zero and the unweighted correlation penalty is one. Evaluation instead reports signed correlation as undefined for exactly constant waveforms, while retaining their SV, raw waveform RMSE and other defined measurements. The loss and reporting rules are implemented in [losses.py](flowaware_csf/losses.py) and [measurements.py](flowaware_csf/measurements.py).
+
 ## Statistical methods on your own measurements
 
 The array-only [statistics module](flowaware_csf/statistics.py) provides `holm_adjust`, `paired_error_summary`, `cliffs_delta`, `paired_delta_bootstrap` and `agreement_statistics`:
@@ -133,16 +157,23 @@ Repeated-fit errors are averaged within participant before paired inference; the
 ## Comparison definitions
 
 [configs/comparison_families.json](configs/comparison_families.json) specifies
-the model pairs, endpoints and Holm families used for paired comparisons. This repository contains methodological configuration only.
+the comparisons involving the released conventional models and the correction
+family sizes. This repository contains methodological configuration only.
+The article retains the joint 18-test correction; eight comparisons in that
+family involve the released models. Ten additional exploratory comparisons
+are outside this public release. The complete raw-p family is required to
+reproduce that adjustment; applying Holm to the eight listed comparisons
+alone would change the analysis.
 
 ## Reuse and feedback
 
-We encourage evaluation and adaptation of this workflow across CSF regions,
-MRI platforms, acquisition protocols and cohorts. Contributions and feedback
-on phase conventions, temporal sampling and segmentation performance are
-welcome through [GitHub issues](https://github.com/eder1234/flow-aware-csf/issues).
-Review calibration, ROI coverage and predicted contours when applying the
-workflow to a new acquisition.
+The released models were evaluated for cervical C2–C3 CSF segmentation.
+Application to another anatomical region, scanner or acquisition protocol is
+**experimental and unvalidated**. It requires region- and protocol-specific
+preprocessing, calibration, ROI review and independent reference evaluation;
+it is not a research contribution established by the reported study.
+Feedback on the released C2–C3 workflow is welcome through
+[GitHub issues](https://github.com/eder1234/flow-aware-csf/issues).
 
 Processing runs locally. No upload, telemetry or network access occurs during
 preparation, prediction, measurement, training or evaluation. Keep local
@@ -160,4 +191,5 @@ DICOMs, NPZs, masks and processing outputs outside the public code tree.
   url    = {https://github.com/eder1234/flow-aware-csf}
 }
 ```
+
 

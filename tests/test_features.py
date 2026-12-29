@@ -55,11 +55,10 @@ def test_feature_input_channels_and_generic_conventional_forward(mode, channels)
     with torch.inference_mode():assert model(x[None]).shape == (1, 1, 80, 80)
 
 
-def test_feature_invalid_modes_nonfinite_and_unsupported_cyclic_channels():
+def test_feature_invalid_modes_nonfinite_and_channel_contract():
     p = np.zeros((32, 80, 80), dtype=np.float32)
     with pytest.raises(ValueError):model_input(p, p, input_mode="unplanned")
     p[0, 0, 0] = np.nan
     with pytest.raises(ValueError, match="finite"):feature_image(p, p, "std")
-    with pytest.raises(ValueError, match="cyclic weights require Full"):SegmentationModel("cyclic", "std")
     with pytest.raises(ValueError, match="in_channels"):SegmentationModel("conventional", "std", in_channels=3)
 

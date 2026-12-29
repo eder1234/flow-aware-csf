@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "purpose": "Paired-comparison methodological configuration",
   "adjustment": "Holm",
   "families": [
@@ -59,46 +59,6 @@
           "endpoint": "raw_waveform_rmse_mL_s"
         },
         {
-          "reference_model": "cyclic_dice",
-          "candidate_model": "cyclic_amplitude",
-          "endpoint": "stroke_volume_absolute_error_mL"
-        },
-        {
-          "reference_model": "cyclic_dice",
-          "candidate_model": "cyclic_amplitude",
-          "endpoint": "raw_waveform_rmse_mL_s"
-        },
-        {
-          "reference_model": "cyclic_dice",
-          "candidate_model": "cyclic_local_global",
-          "endpoint": "stroke_volume_absolute_error_mL"
-        },
-        {
-          "reference_model": "cyclic_dice",
-          "candidate_model": "cyclic_local_global",
-          "endpoint": "raw_waveform_rmse_mL_s"
-        },
-        {
-          "reference_model": "cyclic_dice",
-          "candidate_model": "cyclic_threshold",
-          "endpoint": "stroke_volume_absolute_error_mL"
-        },
-        {
-          "reference_model": "cyclic_dice",
-          "candidate_model": "cyclic_threshold",
-          "endpoint": "raw_waveform_rmse_mL_s"
-        },
-        {
-          "reference_model": "conventional_dice",
-          "candidate_model": "cyclic_dice",
-          "endpoint": "stroke_volume_absolute_error_mL"
-        },
-        {
-          "reference_model": "conventional_dice",
-          "candidate_model": "cyclic_dice",
-          "endpoint": "raw_waveform_rmse_mL_s"
-        },
-        {
           "reference_model": "conventional_amplitude",
           "candidate_model": "conventional_threshold",
           "endpoint": "stroke_volume_absolute_error_mL"
@@ -106,19 +66,13 @@
         {
           "reference_model": "conventional_amplitude",
           "candidate_model": "conventional_threshold",
-          "endpoint": "raw_waveform_rmse_mL_s"
-        },
-        {
-          "reference_model": "cyclic_amplitude",
-          "candidate_model": "cyclic_threshold",
-          "endpoint": "stroke_volume_absolute_error_mL"
-        },
-        {
-          "reference_model": "cyclic_amplitude",
-          "candidate_model": "cyclic_threshold",
           "endpoint": "raw_waveform_rmse_mL_s"
         }
-      ]
+      ],
+      "reported_model_comparisons": 8,
+      "remaining_family_members_not_distributed": 10,
+      "scope_note": "The 18-test family is retained for the reported analysis. This file lists the eight comparisons involving the released conventional models. The complete raw-p family, including ten additional exploratory comparisons, is required to reproduce the joint adjustment; applying Holm to these eight alone defines a different analysis."
     }
-  ]
+  ],
+  "public_scope": "Comparison definitions for the reported conventional models; no study measurement arrays are distributed."
 }

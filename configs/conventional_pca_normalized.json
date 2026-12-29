@@ -13,11 +13,11 @@
   "inference_threshold": 0.5,
   "network_input": "native features before crop; joint crop sampleSD normalization; epsilon1e-8",
   "loss": {
-    "q_scale_mL_s": 1.3079538311205035,
+    "q_scale_mL_s": 1.3112282071300907,
     "regional_scales_mL_s": {
-      "1": 1.3079538311205035,
-      "2": 0.37306714385945394,
-      "4": 0.16411722617624938
+      "1": 1.3112282071300907,
+      "2": 0.37662543311549507,
+      "4": 0.16440429871778034
     },
     "normalized_correlation_weight": 0.03,
     "amplitude_or_local_global_weight": 0.1,
